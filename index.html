@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HR Management Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>HR Management Dashboard</h1>
+        <p>Manage employees, attendance, and leave in one place.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="exportBtn" class="btn secondary">Export Data</button>
+        <button id="resetBtn" class="btn danger">Reset Data</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Overview</h2>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Employees</span>
+            <strong id="totalEmployees">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Present Today</span>
+            <strong id="presentToday">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Absent Today</span>
+            <strong id="absentToday">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Pending Leave Requests</span>
+            <strong id="pendingLeaves">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Approved Leave Days</span>
+            <strong id="approvedLeaveDays">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>Employee Management</h2>
+          <form id="employeeForm" class="form-grid">
+            <input type="hidden" id="employeeId" />
+            <label>
+              Full Name
+              <input id="empName" required placeholder="e.g., Sarah Khan" />
+            </label>
+            <label>
+              Department
+              <input id="empDepartment" required placeholder="e.g., Engineering" />
+            </label>
+            <label>
+              Role
+              <input id="empRole" required placeholder="e.g., Software Engineer" />
+            </label>
+            <label>
+              Joining Date
+              <input id="empJoiningDate" type="date" required />
+            </label>
+            <label>
+              Annual Leave Entitlement
+              <input id="empLeaveEntitlement" type="number" min="0" value="24" required />
+            </label>
+            <div class="actions">
+              <button class="btn primary" type="submit" id="employeeSubmitBtn">Add Employee</button>
+              <button class="btn secondary" type="button" id="employeeCancelBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+        <div>
+          <div class="section-row">
+            <h3>Employee List</h3>
+            <input id="employeeSearch" placeholder="Search by name or department" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Leave</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>Attendance</h2>
+          <div class="section-row">
+            <label class="inline-field">
+              Date
+              <input id="attendanceDate" type="date" />
+            </label>
+            <div class="actions compact">
+              <button id="markAllPresentBtn" class="btn secondary" type="button">Mark All Present</button>
+              <button id="saveAttendanceBtn" class="btn primary" type="button">Save Attendance</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Attendance Summary for Selected Date</h3>
+          <div class="stats-grid small">
+            <article class="stat-card">
+              <span>Present</span>
+              <strong id="sumPresent">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Absent</span>
+              <strong id="sumAbsent">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>WFH</span>
+              <strong id="sumWfh">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>Half-day</span>
+              <strong id="sumHalfDay">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>On Leave</span>
+              <strong id="sumOnLeave">0</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="card split">
+        <div>
+          <h2>Leave Management</h2>
+          <form id="leaveForm" class="form-grid">
+            <label>
+              Employee
+              <select id="leaveEmployee" required></select>
+            </label>
+            <label>
+              Leave Type
+              <select id="leaveType" required>
+                <option value="Annual">Annual</option>
+                <option value="Sick">Sick</option>
+                <option value="Casual">Casual</option>
+                <option value="Unpaid">Unpaid</option>
+              </select>
+            </label>
+            <label>
+              Start Date
+              <input id="leaveStartDate" type="date" required />
+            </label>
+            <label>
+              End Date
+              <input id="leaveEndDate" type="date" required />
+            </label>
+            <label class="full">
+              Reason
+              <textarea id="leaveReason" rows="2" placeholder="Optional reason"></textarea>
+            </label>
+            <button class="btn primary" type="submit">Create Leave Request</button>
+          </form>
+
+          <h3>Leave Requests</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Type</th>
+                  <th>Dates</th>
+                  <th>Days</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leaveTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Leave Balance</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Entitlement</th>
+                  <th>Used</th>
+                  <th>Remaining</th>
+                </tr>
+              </thead>
+              <tbody id="leaveBalanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="attendanceStatusOptions">
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+      <option value="WFH">WFH</option>
+      <option value="Half-day">Half-day</option>
+      <option value="On Leave">On Leave</option>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
